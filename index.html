@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-visual" />
+  <meta name="theme-color" content="#0b3d6e" />
+  <title>İYTE Kampüs Yol Tarifi</title>
+</head>
+<body>
+  <canvas id="c"></canvas>
+
+  <div id="loading" class="overlay">
+    <div class="card">
+      <div class="logo">İYTE</div>
+      <p id="loading-text">Kampüs haritası yükleniyor… %0</p>
+      <div class="bar"><div id="loading-bar"></div></div>
+      <p class="hint" id="loading-sub">İlk yükleme birkaç dakika sürebilir.</p>
+    </div>
+  </div>
+
+  <div id="perm" class="overlay hidden">
+    <div class="card">
+      <div class="logo">📍</div>
+      <p class="big">Size yol tarifi verebilmek için konum erişimine izin verin</p>
+      <button id="perm-allow" class="primary">İzin Ver</button>
+      <button id="perm-skip" class="link">Şimdilik atla</button>
+    </div>
+  </div>
+
+  <div id="toast" class="toast hidden" role="status"></div>
+  <div id="warn" class="warn hidden" role="alert"></div>
+
+  <div id="dock">
+    <div class="fabs">
+      <button id="btn-reset" class="fab" aria-label="Varsayılan görünüme dön" title="Varsayılan görünüme dön">
+        <svg viewBox="0 0 24 24" width="22" height="22"><path fill="currentColor" d="M12 3 2 12h3v8h5v-6h4v6h5v-8h3z"/></svg>
+      </button>
+      <button id="btn-follow" class="fab" aria-label="Beni Takip Et" title="Beni Takip Et" aria-pressed="false">
+        <svg viewBox="0 0 24 24" width="22" height="22"><path fill="currentColor" d="M12 8a4 4 0 1 0 0 8 4 4 0 0 0 0-8zm8.94 3A8.99 8.99 0 0 0 13 3.06V1h-2v2.06A8.99 8.99 0 0 0 3.06 11H1v2h2.06A8.99 8.99 0 0 0 11 20.94V23h2v-2.06A8.99 8.99 0 0 0 20.94 13H23v-2zM12 19a7 7 0 1 1 0-14 7 7 0 0 1 0 14z"/></svg>
+      </button>
+    </div>
+
+    <div id="info" class="info hidden">
+      <div class="info-main">
+        <div id="info-name" class="info-name"></div>
+        <div id="info-meta" class="info-meta"></div>
+      </div>
+      <button id="info-cancel" class="danger">Rotayı İptal Et</button>
+    </div>
+
+    <div id="panel" class="panel">
+      <div class="search-wrap">
+        <ul id="results" class="results hidden" role="listbox"></ul>
+        <input id="search" type="search" placeholder="Bina ara" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="search" />
+      </div>
+      <div class="boxes">
+        <div class="boxcol">
+          <div id="box-initial" class="box" role="button" tabindex="0">
+            <span id="dot-initial" class="dot green"></span>
+            <span class="boxtxt"><small>Initial Point</small><b id="txt-initial">Şu anki konumum</b></span>
+            <button id="clr-initial" class="x hidden" aria-label="Başlangıcı temizle">×</button>
+          </div>
+          <div id="box-final" class="box" role="button" tabindex="0">
+            <span class="dot red"></span>
+            <span class="boxtxt"><small>Final Point</small><b id="txt-final">Hedef seçin</b></span>
+            <button id="clr-final" class="x hidden" aria-label="Hedefi temizle">×</button>
+          </div>
+        </div>
+        <div class="sidecol">
+          <button id="btn-swap" class="swap" aria-label="Yer değiştir" title="Yer değiştir">⇅</button>
+        </div>
+      </div>
+      <button id="btn-usegps" class="small hidden">Konumumu kullan</button>
+    </div>
+  </div>
+
+  <script type="module" src="/src/main.js"></script>
+</body>
+</html>

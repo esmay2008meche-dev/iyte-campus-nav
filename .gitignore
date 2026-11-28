@@ -1,0 +1,6 @@
+node_modules
+dist
+.env
+.vercel
+# campus.glb 100 MB'tan büyükse GitHub'a gitmez (aşağıdaki satırı dosya küçülünce silin)
+public/campus.glb
